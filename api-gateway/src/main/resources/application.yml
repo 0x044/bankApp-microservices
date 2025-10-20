@@ -1,0 +1,31 @@
+server:
+  port: 8000
+spring:
+  application:
+    name: API-GATEWAY
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true # Enable service discovery integration
+      routes:
+        - id: customer-service
+          uri: lb://CUSTOMER-SERVICE
+          predicates:
+            - Path=/api/customer/**
+        - id: account-service
+          uri: lb://ACCOUNT-SERVICE
+          predicates:
+            - Path=/api/account/**
+        - id: transaction-service
+          uri: lb://TRANSACTION-SERVICE
+          predicates:
+            - Path=/api/transaction/**
+        - id: login-service
+          uri: lb://LOGIN-SERVICE
+          predicates:
+            - Path=/api/login/**
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:7000/eureka/

@@ -1,0 +1,42 @@
+# Compiled Java class files
+*.class
+
+# Log files
+*.log
+
+# Build directories
+target/
+
+# Maven wrapper
+.mvn/
+
+# IDE-specific files
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+
+# Eclipse STS files
+.springBeans
+
+# VS Code
+.vscode/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Secrets and properties
+*.properties
+*.yml
+
+# Re-include application properties
+!application.properties
+!application.yml
+
+# Exclude sensitive properties
+secrets.properties
+secrets.yml
